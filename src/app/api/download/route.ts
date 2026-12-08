@@ -148,7 +148,7 @@ async function extractFromPage(url: string) {
     const urls = Array.from(videoMatches).map((m) =>
       m[0].replace(/\\\//g, '/').replace(/\\u0026/g, '&')
     );
-    const unique = [...new Set(urls)];
+const unique = Array.from(new Set(urls));
     if (unique.length > 0) {
       // Prefer longer / higher quality looking URLs
       unique.sort((a, b) => b.length - a.length);
