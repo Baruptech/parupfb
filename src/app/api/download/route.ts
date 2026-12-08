@@ -122,12 +122,12 @@ async function extractFromPage(url: string) {
     }
   }
 
-  for (const p of patterns.title) {
+    for (const p of patterns.title) {
     const m = html.match(p);
     if (m?.[1]) {
-      title = decode(m[1]).replace(/&amp;/g, '&').trim();
+      const rawTitle = decode(m[1]).replace(/&amp;/g, '&').trim();
       // Clean Facebook title suffixes
-      title = title.replace(/\s*[|•]\s*Facebook\s*$/i, '').trim();
+      title = rawTitle.replace(/\s*[|•]\s*Facebook\s*$/i, '').trim();
       break;
     }
   }
